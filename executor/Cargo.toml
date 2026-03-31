@@ -1,0 +1,16 @@
+[package]
+name = "executor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+datafusion = "37.0"
+tokio = { version = "1.0", features = ["full"] }
+chrono = "=0.4.39"
+# --- New gRPC Libraries ---
+tonic = "0.11"
+prost = "0.12"
+regex = "1.12.3"
+
+[build-dependencies]
+tonic-build = "0.11"

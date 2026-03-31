@@ -1,0 +1,26 @@
+services:
+  # The Rust Executor (Acts as the primary network host)
+  executor:
+    image: query-engine-rust:latest
+    volumes:
+      - shared-data-lake:/app/data_lake
+    ports:
+      - "30080:8080"  # Exposing Java's port through the shared network!
+
+  # The Java Coordinator (Glued to Rust's network)
+  backend:
+    image: query-engine-java:latest
+    volumes:
+      - shared-data-lake:/app/data_lake
+    network_mode: "service:executor" # Shares localhost with Rust
+    depends_on:
+      - executor
+
+  # The Frontend (React)
+  frontend:
+    image: query-engine-react:latest
+    ports:
+      - "30000:80"
+
+volumes:
+  shared-data-lake:

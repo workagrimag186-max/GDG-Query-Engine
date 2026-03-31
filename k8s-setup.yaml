@@ -1,0 +1,93 @@
+---
+# 1. THE BACKEND DEPLOYMENT (Java + Rust Sidecar)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: query-engine-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: query-engine-backend
+  template:
+    metadata:
+      labels:
+        app: query-engine-backend
+    spec:
+      # Create a shared virtual hard drive for the Data Lake
+      volumes:
+        - name: shared-data-lake
+          emptyDir: {}
+      containers:
+        # Container A: Java Coordinator
+        - name: java-coordinator
+          image: query-engine-java:latest
+          imagePullPolicy: Never # Use local Docker image
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: shared-data-lake
+              mountPath: /app/data_lake
+        
+        # Container B: Rust Executor
+        - name: rust-executor
+          image: query-engine-rust:latest
+          imagePullPolicy: Never # Use local Docker image
+          ports:
+            - containerPort: 50051
+          volumeMounts:
+            - name: shared-data-lake
+              mountPath: /app/data_lake
+
+---
+# 2. THE BACKEND SERVICE (Networking)
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  type: NodePort
+  selector:
+    app: query-engine-backend
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080
+
+---
+# 3. THE FRONTEND DEPLOYMENT (React)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: query-engine-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: query-engine-frontend
+  template:
+    metadata:
+      labels:
+        app: query-engine-frontend
+    spec:
+      containers:
+        - name: react-ui
+          image: query-engine-react:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+
+---
+# 4. THE FRONTEND SERVICE (Networking)
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+spec:
+  type: NodePort
+  selector:
+    app: query-engine-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30000

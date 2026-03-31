@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.queryengine.grpc";
+option java_outer_classname = "QueryEngineProto";
+
+package queryengine;
+
+service ApproximateQueryService {
+    rpc ExecuteQuery (QueryRequest) returns (QueryResponse);
+}
+
+message QueryRequest {
+    string sql_query = 1;
+    float accuracy_target = 2;
+    string table_name = 3;
+    string file_path = 4;
+}
+
+message QueryResponse {
+    string result_data = 1;
+    double execution_time_ms = 2;
+    string error_message = 3;
+}
