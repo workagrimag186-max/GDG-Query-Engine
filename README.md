@@ -1,7 +1,9 @@
 # ⚡ Distributed Approximate Query Engine (AQP)
 **Womentechies WT' 26 Submission | Problem Statement 1: High-Speed Analytical Insights**
 
-![Main Query Engine Dashboard](<img width="940" height="440" alt="image" src="https://github.com/user-attachments/assets/6e64b746-680a-43db-9b18-5d48fee21f50" />)
+Main Query Engine Dashboard
+
+<img width="940" height="440" alt="image" src="https://github.com/user-attachments/assets/6e64b746-680a-43db-9b18-5d48fee21f50" />
 
 Traditional query engines are designed to return exact answers, scanning terabytes of raw data and taking minutes or hours. However, in exploratory analytics, business users often prioritize speed over 100% precision. 
 
@@ -14,7 +16,9 @@ This project is a high-performance, distributed **Approximate Query Engine** tha
 ### 1. Side-by-Side Comparison UI (Brownie Point)
 Features a premium, dark-mode React dashboard that runs both exact and approximate queries simultaneously. 
 
-![Comparison UI showing execution times](<img width="940" height="367" alt="image" src="https://github.com/user-attachments/assets/1ee8cf00-7121-4dbd-9022-0262a910667d" />)
+Comparison UI showing execution times
+
+<img width="940" height="367" alt="image" src="https://github.com/user-attachments/assets/1ee8cf00-7121-4dbd-9022-0262a910667d" />
 
 It visually compares:
 * **Estimated vs. Exact Result**
@@ -24,12 +28,16 @@ It visually compares:
 ### 2. Tunable Accuracy Contract (HAC) (Brownie Point)
 Users are not locked into a single speed. The UI features a **Configurable Trade-off Slider**, allowing users to set a specific High-Level Accuracy Contract (e.g., 87%). The engine dynamically adjusts the sampling rate to meet this target, allowing users to seamlessly trade execution time for precision.
 
-![Dataset Upload Slider](<img width="940" height="447" alt="image" src="https://github.com/user-attachments/assets/a4f95f06-50a1-4314-ad44-9a097e7dc453" />)
+Dataset Upload Slider
+
+<img width="940" height="447" alt="image" src="https://github.com/user-attachments/assets/a4f95f06-50a1-4314-ad44-9a097e7dc453" />
 
 ### 3. Interactive Benchmarks (Deliverable 3)
 Includes a dedicated "Benchmarks" tab mapping out the exponential relationship between execution time and accuracy targets, proving the efficiency of the sampling algorithms.
 
-![Benchmarks and Speed vs Accuracy Graph](<img width="940" height="444" alt="image" src="https://github.com/user-attachments/assets/f345d851-966c-41d9-8a09-01090c97fcaa" />)
+Benchmarks and Speed vs Accuracy Graph
+
+<img width="940" height="444" alt="image" src="https://github.com/user-attachments/assets/f345d851-966c-41d9-8a09-01090c97fcaa" />
 
 ### 4. Lightning-Fast Analytical Queries (Deliverable 1 & 2)
 Supports core SQL-like aggregations (`SUM`, `COUNT`, `AVG`, `GROUP BY`) over massive datasets. Bypasses full table scans to deliver results exponentially faster.
