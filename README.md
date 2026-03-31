@@ -46,7 +46,7 @@ Supports core SQL-like aggregations (`SUM`, `COUNT`, `AVG`, `GROUP BY`) over mas
 
 ## 🛠️ Tech Stack & Distributed Architecture
 
-This project is built using a modern, polyglot microservices architecture designed for maximum performance and safety.
+This project is built using a modern, polyglot microservices architecture designed for maximum performance and safety. 
 
 
 * **Frontend:** React.js + Tailwind CSS (Vite)
